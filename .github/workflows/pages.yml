@@ -26,6 +26,8 @@ jobs:
           node-version: '22'
       - name: Prepare runtime website
         run: node .github/scripts/prepare-pages.mjs
+      - name: Apply verified address compatibility
+        run: python3 migration/apply_legacy_overlay.py --site _site --repository Lune_X --verify-targets
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
